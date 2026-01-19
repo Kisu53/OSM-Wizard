@@ -1,0 +1,65 @@
+# HVAC Template Definitions
+# Topology templates and parameter defaults
+
+version: "1.0"
+
+templates:
+  VAV_CHW_HW:
+    description: "Variable Air Volume with Chilled Water and Hot Water"
+    topology:
+      air_loop: true
+      terminal_type: "AirTerminalSingleDuctVAVReheat"
+      chw_loop: true
+      hw_loop: true
+      cooling_source: "ChillerElectricEIR"
+      heating_source: "BoilerHotWater"
+      heat_rejection: "CoolingTowerSingleSpeed"
+    defaults:
+      supply_air_temp_cooling: 12.8  # °C
+      supply_air_temp_heating: 35.0  # °C
+      chw_temp: 6.7  # °C
+      hw_temp: 60.0  # °C
+      vav_min_flow_fraction: 0.3
+      fan_efficiency: 0.7
+      chiller_cop: 5.5
+      boiler_efficiency: 0.89
+
+  FCU_CHW_HW:
+    description: "Fan Coil Unit with Chilled Water and Hot Water"
+    topology:
+      air_loop: false
+      terminal_type: "ZoneHVACFourPipeFanCoil"
+      chw_loop: true
+      hw_loop: true
+      cooling_source: "ChillerElectricEIR"
+      heating_source: "BoilerHotWater"
+      heat_rejection: "CoolingTowerSingleSpeed"
+    defaults:
+      chw_temp: 6.7  # °C
+      hw_temp: 60.0  # °C
+      fan_efficiency: 0.6
+      chiller_cop: 5.5
+      boiler_efficiency: 0.89
+
+  FCU_DX:
+    description: "Fan Coil Unit with DX Cooling"
+    topology:
+      air_loop: false
+      terminal_type: "ZoneHVACPackagedTerminalAirConditioner"
+      chw_loop: false
+      hw_loop: true
+      cooling_source: "DX"
+      heating_source: "BoilerHotWater"
+    defaults:
+      hw_temp: 60.0  # °C
+      dx_cop: 3.5
+      boiler_efficiency: 0.89
+
+  NONE:
+    description: "No HVAC (unconditioned space)"
+    topology:
+      air_loop: false
+      terminal_type: null
+      chw_loop: false
+      hw_loop: false
+    defaults: {}

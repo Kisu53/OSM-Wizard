@@ -1,0 +1,40 @@
+# Naming Convention Rules Configuration
+# These rules are machine-readable; documentation is in docs/naming_convention.md
+
+version: "1.0"
+
+# Zone naming patterns
+zones:
+  pattern: "^[A-Z][a-zA-Z]*_[A-Z0-9]+_[0-9]+[A-Z]?$"
+  examples:
+    - "Office_01_001"
+    - "Restroom_B1_002"
+    - "Corridor_01_001A"
+  components:
+    - name: "space_type"
+      position: 1
+      allowed:
+        - Office
+        - Restroom
+        - Corridor
+        - Stair
+        - Lobby
+        - MeetingRoom
+        - Storage
+        - Mechanical
+        - Electrical
+        - Parking
+    - name: "floor"
+      position: 2
+      pattern: "[A-Z]?[0-9]+"
+    - name: "sequence"
+      position: 3
+      pattern: "[0-9]+[A-Z]?"
+
+# Surface naming patterns
+surfaces:
+  pattern: "^[A-Z][a-zA-Z]*_[A-Z0-9]+_[0-9]+[A-Z]?_(Wall|Floor|Ceiling|Roof)_[NSEW]?[0-9]*$"
+
+# SubSurface naming patterns
+subsurfaces:
+  pattern: "^[A-Z][a-zA-Z]*_[A-Z0-9]+_[0-9]+[A-Z]?_(Window|Door|Skylight)_[0-9]+$"
